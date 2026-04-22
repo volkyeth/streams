@@ -14,8 +14,8 @@ importers:
             specifier: ^1.1.2
             version: 1.1.2(@types/react@18.2.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(viem@1.16.6(bufferutil@4.0.8)(typescript@5.2.2)(utf-8-validate@5.0.10))(wagmi@1.4.4(@types/react@18.2.31)(bufferutil@4.0.8)(encoding@0.1.13)(lokijs@1.5.12)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.2.2)(utf-8-validate@5.0.10)(viem@1.16.6(bufferutil@4.0.8)(typescript@5.2.2)(utf-8-validate@5.0.10)))
          '@vercel/analytics':
-            specifier: ^1.1.1
-            version: 1.1.1
+            specifier: ^2.0.1
+            version: 2.0.1(next@13.5.6(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)
          axios:
             specifier: ^1.5.1
             version: 1.5.1
@@ -348,6 +348,7 @@ packages:
       engines: { node: '>= 10' }
       cpu: [arm64]
       os: [linux]
+      libc: [glibc]
 
    '@next/swc-linux-arm64-musl@13.5.6':
       resolution:
@@ -357,6 +358,7 @@ packages:
       engines: { node: '>= 10' }
       cpu: [arm64]
       os: [linux]
+      libc: [musl]
 
    '@next/swc-linux-x64-gnu@13.5.6':
       resolution:
@@ -366,6 +368,7 @@ packages:
       engines: { node: '>= 10' }
       cpu: [x64]
       os: [linux]
+      libc: [glibc]
 
    '@next/swc-linux-x64-musl@13.5.6':
       resolution:
@@ -375,6 +378,7 @@ packages:
       engines: { node: '>= 10' }
       cpu: [x64]
       os: [linux]
+      libc: [musl]
 
    '@next/swc-win32-arm64-msvc@13.5.6':
       resolution:
@@ -810,11 +814,37 @@ packages:
       peerDependencies:
          '@vanilla-extract/css': ^1.0.0
 
-   '@vercel/analytics@1.1.1':
+   '@vercel/analytics@2.0.1':
       resolution:
          {
-            integrity: sha512-+NqgNmSabg3IFfxYhrWCfB/H+RCUOCR5ExRudNG2+pcRehq628DJB5e1u1xqwpLtn4pAYii4D98w7kofORAGQA==,
+            integrity: sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g==,
          }
+      peerDependencies:
+         '@remix-run/react': ^2
+         '@sveltejs/kit': ^1 || ^2
+         next: '>= 13'
+         nuxt: '>= 3'
+         react: ^18 || ^19 || ^19.0.0-rc
+         svelte: '>= 4'
+         vue: ^3
+         vue-router: ^4
+      peerDependenciesMeta:
+         '@remix-run/react':
+            optional: true
+         '@sveltejs/kit':
+            optional: true
+         next:
+            optional: true
+         nuxt:
+            optional: true
+         react:
+            optional: true
+         svelte:
+            optional: true
+         vue:
+            optional: true
+         vue-router:
+            optional: true
 
    '@wagmi/connectors@3.1.2':
       resolution:
@@ -3808,12 +3838,6 @@ packages:
       engines: { node: '>=10' }
       hasBin: true
 
-   server-only@0.0.1:
-      resolution:
-         {
-            integrity: sha512-qepMx2JxAa5jjfzxG79yPPq+8BuFToHd1hm7kI+Z4zAq1ftQiP7HcxMhDDItrbtwVeLg/cY2JnKnrcFkmiswNA==,
-         }
-
    set-blocking@2.0.0:
       resolution:
          {
@@ -5047,9 +5071,10 @@ snapshots:
       dependencies:
          '@vanilla-extract/css': 1.9.1
 
-   '@vercel/analytics@1.1.1':
-      dependencies:
-         server-only: 0.0.1
+   '@vercel/analytics@2.0.1(next@13.5.6(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)':
+      optionalDependencies:
+         next: 13.5.6(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+         react: 18.2.0
 
    '@wagmi/connectors@3.1.2(@types/react@18.2.31)(bufferutil@4.0.8)(encoding@0.1.13)(lokijs@1.5.12)(react@18.2.0)(typescript@5.2.2)(utf-8-validate@5.0.10)(viem@1.16.6(bufferutil@4.0.8)(typescript@5.2.2)(utf-8-validate@5.0.10))':
       dependencies:
@@ -5896,7 +5921,7 @@ snapshots:
          eslint: 8.51.0
          eslint-import-resolver-node: 0.3.9
          eslint-import-resolver-typescript: 3.6.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.28.1(eslint@8.51.0))(eslint@8.51.0)
-         eslint-plugin-import: 2.28.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-typescript@3.6.1)(eslint@8.51.0)
+         eslint-plugin-import: 2.28.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-typescript@3.6.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.28.1(eslint@8.51.0))(eslint@8.51.0))(eslint@8.51.0)
          eslint-plugin-jsx-a11y: 6.7.1(eslint@8.51.0)
          eslint-plugin-react: 7.33.2(eslint@8.51.0)
          eslint-plugin-react-hooks: 4.6.0(eslint@8.51.0)
@@ -5919,8 +5944,8 @@ snapshots:
          debug: 4.3.4
          enhanced-resolve: 5.15.0
          eslint: 8.51.0
-         eslint-module-utils: 2.8.0(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.1)(eslint@8.51.0)
-         eslint-plugin-import: 2.28.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-typescript@3.6.1)(eslint@8.51.0)
+         eslint-module-utils: 2.8.0(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.28.1(eslint@8.51.0))(eslint@8.51.0))(eslint@8.51.0)
+         eslint-plugin-import: 2.28.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-typescript@3.6.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.28.1(eslint@8.51.0))(eslint@8.51.0))(eslint@8.51.0)
          fast-glob: 3.3.1
          get-tsconfig: 4.7.2
          is-core-module: 2.13.0
@@ -5931,7 +5956,7 @@ snapshots:
          - eslint-import-resolver-webpack
          - supports-color
 
-   eslint-module-utils@2.8.0(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.1)(eslint@8.51.0):
+   eslint-module-utils@2.8.0(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.28.1(eslint@8.51.0))(eslint@8.51.0))(eslint@8.51.0):
       dependencies:
          debug: 3.2.7
       optionalDependencies:
@@ -5942,7 +5967,7 @@ snapshots:
       transitivePeerDependencies:
          - supports-color
 
-   eslint-plugin-import@2.28.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-typescript@3.6.1)(eslint@8.51.0):
+   eslint-plugin-import@2.28.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-typescript@3.6.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.28.1(eslint@8.51.0))(eslint@8.51.0))(eslint@8.51.0):
       dependencies:
          array-includes: 3.1.7
          array.prototype.findlastindex: 1.2.3
@@ -5952,7 +5977,7 @@ snapshots:
          doctrine: 2.1.0
          eslint: 8.51.0
          eslint-import-resolver-node: 0.3.9
-         eslint-module-utils: 2.8.0(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.1)(eslint@8.51.0)
+         eslint-module-utils: 2.8.0(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.1(@typescript-eslint/parser@6.8.0(eslint@8.51.0)(typescript@5.2.2))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.28.1(eslint@8.51.0))(eslint@8.51.0))(eslint@8.51.0)
          has: 1.0.4
          is-core-module: 2.13.0
          is-glob: 4.0.3
@@ -7126,8 +7151,6 @@ snapshots:
    semver@7.5.4:
       dependencies:
          lru-cache: 6.0.0
-
-   server-only@0.0.1: {}
 
    set-blocking@2.0.0: {}
 
