@@ -7,6 +7,7 @@ import localFont from 'next/font/local'
 import { alchemyProvider } from 'wagmi/providers/alchemy'
 import { publicProvider } from 'wagmi/providers/public'
 import { Providers } from './providers'
+import { Analytics } from '@vercel/analytics/next'
 
 export const berkeley = localFont({
    src: [
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <html lang='en'>
          <body className={`${berkeley.className}`}>
             <Providers>{children}</Providers>
+            <Analytics />
          </body>
       </html>
    )
